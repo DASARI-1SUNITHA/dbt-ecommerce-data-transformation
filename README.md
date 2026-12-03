@@ -1,15 +1,49 @@
-Welcome to your new dbt project!
+# E-commerce Data Transformation using dbt and Snowflake
 
-### Using the starter project
+## Project Overview
+An end-to-end data transformation project using dbt Core and Snowflake to clean, validate, and transform e-commerce customer and order data.
 
-Try running the following commands:
-- dbt run
-- dbt test
+## Technologies
+- dbt Core
+- Snowflake
+- SQL
+- Git and GitHub
 
+## Project Architecture
+RAW Sources → STAGING Models → MARTS Models → Analytics
 
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+## dbt Models
+
+### Staging
+- **stg_customers:** Cleans customer data, standardizes columns, removes invalid ages and duplicate customer records.
+- **stg_orders:** Standardizes order data and removes invalid and duplicate order records.
+
+### Marts
+- **dim_customers:** Combines customer information with completed-order counts and order amounts.
+
+## Data Quality
+Implemented dbt tests:
+- Unique
+- Not null
+
+## Project Execution
+```bash
+dbt debug
+dbt run
+dbt test
+dbt build
+```
+
+## Snowflake Output
+Final analytics table:
+
+`DATA_ENGINEERING_DB.DBT_DEV.DIM_CUSTOMERS`
+
+## Learning Outcomes
+- Configuring dbt with Snowflake
+- Defining sources
+- Building staging and mart models
+- Using ref() and source()
+- Data cleaning and deduplication
+- Implementing data quality tests
+- Managing project code using Git
